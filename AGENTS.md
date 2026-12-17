@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Catalog lives only in `src/data/catalog.ts`; pages render from it and never hard-code products. Why: one place to update.
+- Search and category filtering go through `filterProducts` in `src/lib/search.ts`; never reimplement per category. Why: one logic, one test.
+- Every WhatsApp link is built with `whatsappUrl` from `src/lib/whatsapp.ts`, using numbers from `src/data/site.ts`. Why: correct encoding and a single source for contacts.
+- Brand colors are the `--brand-*` variables in `src/styles.css`; components use tokens only. Why: official palette will replace the preliminary one.
+- Pending official materials (logos, photos, company history) are slots in `src/data/media.ts` rendered through `MediaSlot`/`BrandMark`. Why: swap without touching pages.
+- Shared site UI is in `src/components/site/`; site copy is pt-BR.
