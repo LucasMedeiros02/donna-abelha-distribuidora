@@ -100,7 +100,7 @@ function ProdutosPage() {
           <div
             role="group"
             aria-label="Filtrar por categoria"
-            className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+            className="mt-4 flex flex-wrap gap-2"
           >
             <button
               type="button"
@@ -196,7 +196,7 @@ function ProdutosPage() {
               WhatsApp.
             </p>
           </div>
-          <WhatsAppLink message={MESSAGES.complements} size="xl" className="shrink-0">
+          <WhatsAppLink message={MESSAGES.complements} size="xl" className="w-full shrink-0 sm:w-auto">
             Consultar complementos
           </WhatsAppLink>
         </div>

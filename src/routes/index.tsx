@@ -87,7 +87,7 @@ function HomePage() {
           </p>
           <Link
             to="/empresa"
-            className="inline-flex items-center gap-2 rounded-sm font-semibold text-primary underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-primary underline-offset-4 hover:underline"
           >
             Conheça a empresa <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
@@ -184,8 +184,9 @@ function HomePage() {
           ))}
         </ol>
         <Link
-          to="/diferenciais"
-          className="mt-8 inline-flex items-center gap-2 rounded-sm font-semibold text-primary underline-offset-4 hover:underline"
+          to="/empresa"
+          hash="diferenciais"
+          className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-primary underline-offset-4 hover:underline"
         >
           Ver todos os diferenciais <ArrowRight aria-hidden="true" className="size-4" />
         </Link>

@@ -1,3 +1,4 @@
+import { NAV_ITEMS } from "@/data/site";
 import { describe, expect, it } from "vitest";
 
 import { CATEGORIES, PRODUCTS } from "@/data/catalog";
@@ -100,5 +101,16 @@ describe("WhatsApp", () => {
     expect(new Set(fields)).toEqual(
       new Set(["nome", "estabelecimento", "cidade", "telefone", "produtos"]),
     );
+  });
+});
+
+describe("navegação principal", () => {
+  it("tem somente Início, A empresa, Produtos e Contato", () => {
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual([
+      "Início",
+      "A empresa",
+      "Produtos",
+      "Contato",
+    ]);
   });
 });

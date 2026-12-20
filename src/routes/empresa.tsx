@@ -1,7 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { MediaSlot } from "@/components/site/MediaSlot";
 import { CtaBand, Eyebrow, PageHeader, SectionHeading } from "@/components/site/Sections";
+import { buttonVariants } from "@/components/ui/button";
+import { CATEGORIES } from "@/data/catalog";
+import { DIFFERENTIALS } from "@/data/differentials";
 import { MEDIA } from "@/data/media";
 import { SEGMENTS, SITE } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
@@ -11,13 +14,16 @@ export const Route = createFileRoute("/empresa")({
   head: () => ({
     meta: pageMeta(
       "A empresa | Donna Abelha · CMF Distribuidora",
-      "Conheça a Donna Abelha, marca comercial da CMF Distribuidora: distribuidora de açaí, cremes, iogurte grego e gelatos em Iraquara, Bahia.",
+      "Conheça a Donna Abelha, marca comercial da CMF Distribuidora, em Iraquara, Bahia: distribuição exclusiva Fruta Brasileira, variedade de produtos, atendimento personalizado e agilidade nas entregas.",
     ),
   }),
   component: EmpresaPage,
 });
 
 function EmpresaPage() {
+  // A distribuição exclusiva já tem seção própria (Fruta Brasileira).
+  const differentials = DIFFERENTIALS.filter((item) => item.id !== "exclusividade");
+
   return (
     <>
       <PageHeader
@@ -120,6 +126,43 @@ function EmpresaPage() {
         </div>
       </section>
 
+      <section id="diferenciais" className="container-site py-14 sm:py-20">
+        <SectionHeading
+          eyebrow="Diferenciais"
+          title="Um fornecedor próximo do seu negócio"
+          description="O que oferecemos a açaiterias, sorveterias e outros estabelecimentos do segmento alimentício."
+        />
+        <ol className="mt-8 grid gap-5 md:grid-cols-2">
+          {differentials.map((item, index) => (
+            <li
+              key={item.id}
+              className="rounded-lg border bg-card p-5 last:odd:md:col-span-2 sm:p-6"
+            >
+              <span className="font-display text-sm font-bold text-brand-violet">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-1 text-lg font-bold sm:text-xl">{item.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">{item.text}</p>
+              {item.id === "variedade" ? (
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {CATEGORIES.map((category) => (
+                    <li key={category.id}>
+                      <Link
+                        to="/produtos"
+                        search={{ categoria: category.id }}
+                        className={buttonVariants({ variant: "outline", size: "touch" })}
+                      >
+                        {category.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="container-site py-14 sm:py-20">
         <SectionHeading
           eyebrow="Estoque e operação"
@@ -136,16 +179,6 @@ function EmpresaPage() {
               className="aspect-4/3 w-full"
             />
           ))}
-        </div>
-      </section>
-
-      <section className="border-t bg-card">
-        <div className="container-site py-14 sm:py-20">
-          <SectionHeading
-            eyebrow="Compromisso"
-            title="Atendimento e relacionamento comercial"
-            description="Nosso compromisso é oferecer atendimento personalizado e manter um relacionamento comercial próximo com cada cliente, entendendo as necessidades de cada estabelecimento."
-          />
         </div>
       </section>
 

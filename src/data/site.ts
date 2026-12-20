@@ -21,7 +21,6 @@ export const NAV_ITEMS = [
   { to: "/", label: "Início" },
   { to: "/empresa", label: "A empresa" },
   { to: "/produtos", label: "Produtos" },
-  { to: "/diferenciais", label: "Diferenciais" },
   { to: "/contato", label: "Contato" },
 ] as const;
 

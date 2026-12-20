@@ -79,7 +79,7 @@ export function CtaBand({
           <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
           <p className="mt-3 text-base leading-relaxed text-primary-foreground/85">{text}</p>
         </div>
-        <WhatsAppLink message={message} variant="gold" size="xl" className="shrink-0">
+        <WhatsAppLink message={message} variant="gold" size="xl" className="w-full shrink-0 sm:w-auto">
           {buttonLabel}
         </WhatsAppLink>
       </div>

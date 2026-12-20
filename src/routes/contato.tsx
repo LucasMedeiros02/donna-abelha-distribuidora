@@ -193,7 +193,7 @@ function ContatoPage() {
               WhatsApp comercial principal
             </h2>
             <p className="mt-2 font-display text-2xl font-bold">{SITE.whatsappPrimary.display}</p>
-            <WhatsAppLink message={MESSAGES.quote} className="mt-3">
+            <WhatsAppLink message={MESSAGES.quote} className="mt-3 w-full sm:w-auto">
               Conversar no WhatsApp
             </WhatsAppLink>
           </div>
@@ -207,7 +207,7 @@ function ContatoPage() {
               href={whatsappUrl(MESSAGES.quote, SITE.whatsappSecondary.number)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block rounded-sm text-sm font-semibold text-primary underline underline-offset-4"
+              className="mt-1 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-primary underline underline-offset-4"
             >
               Conversar pelo número secundário
             </a>
@@ -224,7 +224,7 @@ function ContatoPage() {
                     href={profile.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-sm font-medium text-primary underline underline-offset-4"
+                    className="inline-flex min-h-11 items-center rounded-sm font-medium text-primary underline underline-offset-4"
                   >
                     {profile.handle}
                   </a>

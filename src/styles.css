@@ -151,6 +151,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Âncoras não ficam escondidas atrás do cabeçalho fixo. */
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -167,6 +169,7 @@
     font-family: var(--font-display);
     letter-spacing: -0.015em;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   :focus-visible {

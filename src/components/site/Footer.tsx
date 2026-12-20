@@ -4,7 +4,8 @@ import { BrandMark } from "@/components/site/BrandMark";
 import { NAV_ITEMS, SITE } from "@/data/site";
 import { MESSAGES, whatsappUrl } from "@/lib/whatsapp";
 
-const linkClass = "rounded-sm underline-offset-4 hover:text-brand-gold hover:underline";
+const linkClass =
+  "inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:text-brand-gold hover:underline sm:min-h-0 sm:py-1";
 
 export function Footer() {
   return (
@@ -22,7 +23,7 @@ export function Footer() {
           <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-gold">
             Navegação
           </h2>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-3 text-sm sm:space-y-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className={linkClass}>
@@ -37,7 +38,7 @@ export function Footer() {
           <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-gold">
             Contato
           </h2>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-3 text-sm sm:space-y-1">
             <li>
               <a
                 href={whatsappUrl(MESSAGES.quote)}
